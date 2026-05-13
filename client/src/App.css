@@ -1,0 +1,440 @@
+* {
+  box-sizing: border-box;
+}
+
+:root {
+  color: #17231c;
+  background: #f3f7f1;
+  font-family: Inter, Arial, sans-serif;
+}
+
+body {
+  margin: 0;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button {
+  border: 0;
+  cursor: pointer;
+}
+
+.auth-page {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  background:
+    linear-gradient(rgba(16, 52, 39, 0.66), rgba(16, 52, 39, 0.7)),
+    url("https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1500&q=80");
+  background-size: cover;
+  background-position: center;
+  color: white;
+}
+
+.auth-hero {
+  align-self: end;
+  padding: 56px;
+}
+
+.auth-hero h1,
+.topbar h1 {
+  margin: 0;
+  line-height: 1;
+}
+
+.auth-hero h1 {
+  font-size: 76px;
+}
+
+.auth-hero p {
+  max-width: 600px;
+  font-size: 19px;
+  line-height: 1.6;
+}
+
+.eyebrow {
+  margin: 0 0 8px;
+  color: #9ee6b4;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+
+.auth-card {
+  align-self: center;
+  margin-right: 56px;
+  background: rgba(255, 255, 255, 0.95);
+  color: #17231c;
+  border-radius: 8px;
+  padding: 30px;
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.25);
+}
+
+.app-shell {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  background: #f3f7f1;
+}
+
+.sidebar {
+  min-height: 100vh;
+  padding: 24px;
+  background: #102f25;
+  color: white;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+}
+
+.brand-mark {
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  margin: 0 0 14px;
+  background: #a7f3bd;
+  color: #102f25;
+  border-radius: 8px;
+  font-weight: 900;
+}
+
+.sidebar h2 {
+  margin: 0;
+}
+
+.sidebar span {
+  color: #b6d8c2;
+}
+
+nav {
+  display: grid;
+  gap: 10px;
+  margin: 28px 0;
+}
+
+nav button,
+.ghost-button {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 6px;
+  background: transparent;
+  color: #d9efe0;
+  text-align: left;
+  text-transform: capitalize;
+}
+
+nav button.active,
+nav button:hover,
+.ghost-button:hover {
+  background: #214f3f;
+}
+
+.content {
+  padding: 30px;
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+.topbar h1 {
+  font-size: 42px;
+}
+
+.score-pill {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: white;
+  padding: 14px 18px;
+  border-radius: 8px;
+  box-shadow: 0 12px 28px rgba(23, 35, 28, 0.08);
+}
+
+.score-pill span {
+  color: #5c7466;
+}
+
+.score-pill strong {
+  color: #1d6b4a;
+  font-size: 34px;
+}
+
+.metric-grid,
+.two-column,
+.form-grid {
+  display: grid;
+  gap: 18px;
+}
+
+.metric-grid {
+  grid-template-columns: repeat(3, 1fr);
+  margin-bottom: 18px;
+}
+
+.two-column {
+  grid-template-columns: 1fr 1fr;
+}
+
+.form-grid {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+.panel,
+.metric-card {
+  background: white;
+  border-radius: 8px;
+  padding: 24px;
+  box-shadow: 0 12px 28px rgba(23, 35, 28, 0.08);
+}
+
+.metric-card.dark {
+  background: #1b6b4b;
+  color: white;
+}
+
+.metric-card span,
+.activity-card span,
+.proof-card span {
+  color: #5c7466;
+  font-size: 13px;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.metric-card.dark span,
+.metric-card.dark p {
+  color: #d5f4df;
+}
+
+.metric-card strong {
+  display: block;
+  margin: 8px 0;
+  font-size: 34px;
+}
+
+.metric-card p,
+.proof-card p,
+.activity-card p {
+  margin-bottom: 0;
+  color: #5c7466;
+}
+
+.file-chip {
+  display: inline-block;
+  margin-top: 12px;
+  padding: 7px 10px;
+  border-radius: 999px;
+  background: #e7f5ec;
+  color: #1f7a52;
+  font-weight: 800;
+}
+
+.proof-image {
+  width: 100%;
+  max-height: 220px;
+  object-fit: cover;
+  margin-top: 14px;
+  border-radius: 8px;
+  border: 1px solid #dbe9df;
+}
+
+h2 {
+  margin: 0 0 18px;
+}
+
+form,
+.form-panel {
+  display: grid;
+  gap: 16px;
+}
+
+label {
+  display: grid;
+  gap: 8px;
+  color: #244234;
+  font-weight: 800;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  border: 1px solid #cad8cf;
+  border-radius: 6px;
+  padding: 12px;
+  background: white;
+  color: #17231c;
+}
+
+input[type="file"] {
+  background: #f8fff8;
+}
+
+textarea {
+  min-height: 110px;
+  resize: vertical;
+}
+
+option {
+  color: #17231c;
+  background: white;
+}
+
+form button {
+  justify-self: start;
+  background: #1f7a52;
+  color: white;
+  padding: 13px 18px;
+  border-radius: 6px;
+  font-weight: 800;
+}
+
+.bar-list,
+.activity-list {
+  display: grid;
+  gap: 14px;
+}
+
+.bar-row div {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+progress {
+  width: 100%;
+  height: 12px;
+  overflow: hidden;
+  border: 0;
+  border-radius: 999px;
+}
+
+progress::-webkit-progress-bar {
+  background: #e6eee8;
+}
+
+progress::-webkit-progress-value {
+  background: #1f7a52;
+}
+
+.accent-panel {
+  background: #f8fff8;
+  border-left: 5px solid #1f7a52;
+}
+
+.accent-panel p {
+  padding: 12px 0;
+  margin: 0;
+  border-top: 1px solid #dbe9df;
+}
+
+.activity-card,
+.proof-card {
+  display: flex;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 18px;
+  border: 1px solid #dbe9df;
+  border-radius: 8px;
+}
+
+.activity-card h3,
+.proof-card h3 {
+  margin: 6px 0;
+  text-transform: capitalize;
+}
+
+.activity-card div:last-child {
+  text-align: right;
+}
+
+.activity-card strong {
+  display: block;
+  margin-bottom: 12px;
+}
+
+.activity-card button {
+  background: #d64545;
+  color: white;
+  padding: 8px 12px;
+  border-radius: 6px;
+}
+
+.goal-ring {
+  width: min(280px, 100%);
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  margin: 10px auto;
+  border: 22px solid #1f7a52;
+  border-radius: 50%;
+  text-align: center;
+}
+
+.goal-ring strong {
+  display: block;
+  font-size: 54px;
+}
+
+.goal-ring span {
+  color: #5c7466;
+}
+
+.empty {
+  color: #5c7466;
+}
+
+@media (max-width: 900px) {
+  .auth-page,
+  .app-shell,
+  .metric-grid,
+  .two-column,
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .auth-card {
+    margin: 0 24px 32px;
+  }
+
+  .auth-hero {
+    padding: 36px 24px;
+  }
+
+  .auth-hero h1 {
+    font-size: 54px;
+  }
+
+  .sidebar {
+    min-height: auto;
+    position: static;
+  }
+
+  .topbar,
+  .activity-card {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .content {
+    padding: 20px;
+  }
+
+  .activity-card div:last-child {
+    text-align: left;
+  }
+}
