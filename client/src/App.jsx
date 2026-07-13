@@ -31,6 +31,55 @@ const tips = [
   "Repair or reuse before buying new clothes or electronics.",
 ];
 
+const quickQuestions = [
+  "What is a carbon footprint?",
+  "How can I reduce plastic waste?",
+  "What is SDG 13?",
+  "How can I save electricity?",
+];
+
+function getBotReply(question) {
+  const text = question.toLowerCase();
+
+  if (text.includes("carbon footprint") || text.includes("co2")) {
+    return "A carbon footprint is the total greenhouse gas emission caused by a person, activity, or product. You can reduce it by using public transport, saving electricity, eating more plant-based meals, and buying fewer new products.";
+  }
+
+  if (text.includes("sdg") || text.includes("climate action")) {
+    return "SDG 13 is Climate Action. It focuses on reducing climate change impacts by cutting emissions, improving awareness, and encouraging sustainable habits.";
+  }
+
+  if (text.includes("plastic")) {
+    return "To reduce plastic waste, carry a reusable bottle, avoid single-use bags, choose refill packs, reuse containers, and recycle properly whenever possible.";
+  }
+
+  if (text.includes("electricity") || text.includes("energy")) {
+    return "You can save electricity by switching off unused lights, unplugging chargers, using LED bulbs, setting AC temperature wisely, and using natural light during the day.";
+  }
+
+  if (text.includes("water")) {
+    return "To save water, take shorter showers, fix leaking taps, reuse water for plants, run washing machines with full loads, and avoid keeping taps open while brushing.";
+  }
+
+  if (text.includes("transport") || text.includes("car") || text.includes("bus")) {
+    return "Transport emissions can be reduced by walking short distances, cycling, using buses or trains, carpooling, and avoiding unnecessary private vehicle trips.";
+  }
+
+  if (text.includes("tree") || text.includes("plant")) {
+    return "Trees absorb carbon dioxide, provide shade, improve air quality, and support biodiversity. Planting trees helps, but reducing emissions is equally important.";
+  }
+
+  if (text.includes("renewable") || text.includes("solar")) {
+    return "Renewable energy comes from sources that naturally refill, such as sunlight, wind, and water. Solar energy is cleaner than fossil fuels because it produces very low emissions during use.";
+  }
+
+  if (text.includes("food") || text.includes("meat")) {
+    return "Food choices affect emissions. Eating more local, seasonal, and plant-based food can reduce your carbon footprint. Reducing food waste also makes a big difference.";
+  }
+
+  return "I can answer simple environment questions about carbon footprint, SDG 13, plastic waste, saving electricity, water conservation, transport, trees, food choices, and renewable energy.";
+}
+
 function App() {
   const [activePage, setActivePage] = useState("dashboard");
   const [user, setUser] = useState(null);
@@ -56,6 +105,13 @@ function App() {
     fileType: "",
     fileData: "",
   });
+  const [chatInput, setChatInput] = useState("");
+  const [chatMessages, setChatMessages] = useState([
+    {
+      sender: "bot",
+      text: "Hi, I am EcoBot. Ask me simple questions about the environment, climate action, or reducing your carbon footprint.",
+    },
+  ]);
 
   useEffect(() => {
     const savedUser = localStorage.getItem("ecotrack-user");
@@ -217,6 +273,21 @@ function App() {
     });
   }
 
+  function askEcoBot(question) {
+    const cleanQuestion = question.trim();
+
+    if (!cleanQuestion) {
+      return;
+    }
+
+    setChatMessages((messages) => [
+      ...messages,
+      { sender: "user", text: cleanQuestion },
+      { sender: "bot", text: getBotReply(cleanQuestion) },
+    ]);
+    setChatInput("");
+  }
+
   if (!user) {
     return (
       <main className="auth-page">
@@ -281,7 +352,7 @@ function App() {
           <span>{user.name}</span>
         </div>
         <nav>
-          {["dashboard", "add", "history", "goals", "uploads"].map((page) => (
+          {["dashboard", "add", "history", "goals", "uploads", "chatbot"].map((page) => (
             <button
               className={activePage === page ? "active" : ""}
               key={page}
@@ -545,6 +616,44 @@ function App() {
                   </article>
                 ))
               )}
+            </div>
+          </section>
+        )}
+
+        {activePage === "chatbot" && (
+          <section className="two-column">
+            <div className="panel chatbot-panel">
+              <h2>EcoBot assistant</h2>
+              <div className="chat-window">
+                {chatMessages.map((message, index) => (
+                  <div className={`chat-message ${message.sender}`} key={index}>
+                    {message.text}
+                  </div>
+                ))}
+              </div>
+              <form
+                className="chat-form"
+                onSubmit={(event) => {
+                  event.preventDefault();
+                  askEcoBot(chatInput);
+                }}
+              >
+                <input
+                  value={chatInput}
+                  onChange={(event) => setChatInput(event.target.value)}
+                  placeholder="Ask about carbon footprint, SDG 13, plastic..."
+                />
+                <button type="submit">Ask</button>
+              </form>
+            </div>
+
+            <div className="panel quick-panel">
+              <h2>Quick questions</h2>
+              {quickQuestions.map((question) => (
+                <button key={question} onClick={() => askEcoBot(question)}>
+                  {question}
+                </button>
+              ))}
             </div>
           </section>
         )}
