@@ -3,7 +3,8 @@ const cors = require("cors");
 const fs = require("fs");
 
 const app = express();
-const PORT = 5000;
+const PORT = process.env.PORT || 5000;
+const HOST = "0.0.0.0";
 const DB_FILE = "./db.json";
 
 app.use(cors());
@@ -176,6 +177,10 @@ app.post("/uploads", (req, res) => {
   res.status(201).json(upload);
 });
 
-app.listen(PORT, () => {
+const server = app.listen(PORT, HOST, () => {
   console.log(`EcoTrack backend running on http://localhost:${PORT}`);
+});
+
+server.on("error", (error) => {
+  console.error("Backend server error:", error.message);
 });
